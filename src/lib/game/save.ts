@@ -1,5 +1,4 @@
 import type { World } from "./types";
-import { createWorld } from "./world";
 import { makeActors } from "./actors";
 import { defaultHotlines, defaultSensors } from "./warning";
 import { makeOfficer, asPlayable } from "./command";
@@ -179,7 +178,7 @@ export function saveWorld(world: World, slot: 0 | 1 | 2 = 0) {
 
 export function loadWorld(): World | null {
   try {
-    const raw = localStorage.getItem(KEY) ?? localStorage.getItem("threshold.save.v1");
+    const raw = localStorage.getItem(KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as { version?: number; world?: World };
     if (!parsed.world) return null;
@@ -192,7 +191,6 @@ export function loadWorld(): World | null {
 export function clearSave() {
   try {
     localStorage.removeItem(KEY);
-    localStorage.removeItem("threshold.save.v1");
   } catch {
     /* ignore */
   }
@@ -200,12 +198,8 @@ export function clearSave() {
 
 export function hasSave(): boolean {
   try {
-    return Boolean(localStorage.getItem(KEY) || localStorage.getItem("threshold.save.v1"));
+    return Boolean(localStorage.getItem(KEY));
   } catch {
     return false;
   }
-}
-
-export function newGameFallback(): World {
-  return createWorld("standard", 1, "US", "blue");
 }
