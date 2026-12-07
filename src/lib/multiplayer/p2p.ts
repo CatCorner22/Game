@@ -9,24 +9,24 @@
  * rolls back and accepts, so pairs converge without wedging.
  */
 
-export type SignalKind = "offer" | "answer" | "ice";
+type SignalKind = "offer" | "answer" | "ice";
 
 /**
  * Wire contract between this client and the signaling relay the app provides
  * at /api/rtc (see the multiplayer-p2p skill for a reference implementation).
  * The client only needs these shapes — the relay's storage is the app's choice.
  */
-export interface PeerRow {
+interface PeerRow {
   id: string;
   name: string;
 }
-export interface SignalRow {
+interface SignalRow {
   id: number;
   from: string;
   kind: SignalKind;
   payload: unknown;
 }
-export interface RtcPollResponse {
+interface RtcPollResponse {
   peers: PeerRow[];
   signals: SignalRow[];
 }
@@ -81,7 +81,7 @@ const STALL_MS = 10_000;
 const MAX_RECOVERY_ATTEMPTS = 3;
 const SIGNAL_RETRY_DELAYS_MS = [250, 750];
 
-export function defaultIceServers(): RTCIceServer[] {
+function defaultIceServers(): RTCIceServer[] {
   const urls = (import.meta.env.VITE_STUN_URLS as string | undefined)
     ?.split(",")
     .map((u) => u.trim())
