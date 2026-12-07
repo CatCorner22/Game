@@ -181,10 +181,6 @@ export function HudPanel({
   );
 }
 
-export function HudSectionTitle({ children, className }: { children: ReactNode; className?: string }) {
-  return <HudLabel className={cn("mb-2 block", className)}>{children}</HudLabel>;
-}
-
 export function HudModalOverlay({
   children,
   className,
