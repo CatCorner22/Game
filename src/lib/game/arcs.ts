@@ -259,10 +259,3 @@ export function advanceArc(world: World, ev: GameEvent): ArcAdvance {
   }
   return { landed: false, resolved: false, lapsed: false };
 }
-
-/** One line for the strip: where you are in the arc. Empty when none runs. */
-export function arcLine(world: World): string {
-  const running = currentArc(world);
-  if (!running) return "";
-  return `${running.arc.name} · ${running.beat.label} · beat ${running.index + 1} of ${running.arc.beats.length}`;
-}
