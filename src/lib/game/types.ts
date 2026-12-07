@@ -31,8 +31,6 @@ export const ACTOR_IDS: ActorId[] = [
   "CR",
 ];
 
-export const NUCLEAR_IDS: ActorId[] = ["US", "RU", "SU", "CN", "FR", "UK", "IN", "PK", "IL", "KP"];
-
 export type PlayableId =
   | "US"
   | "RU"
