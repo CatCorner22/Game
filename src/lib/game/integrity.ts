@@ -38,7 +38,7 @@ import {
   playerLeader,
 } from "./leaders";
 import { advisorById, ageOf, hawkishness, rosterFor } from "./advisors/roster";
-import { addressFor, addressVariants } from "./advisors/address";
+import { ADDRESS_STYLES, addressFor, officeFor } from "./advisors/address";
 import {
   advisorStance,
   candorOf,
@@ -723,16 +723,22 @@ export function runIntegrityChecks(): IntegrityResult {
   });
 
   check("address-forms-cover-every-seat", () => {
+    let styled = 0;
     for (const id of PLAYABLE_IDS) {
-      const forms = addressVariants(id);
-      for (const key of ["neutral", "masculine", "feminine", "office"] as const) {
-        if (!forms[key] || !forms[key].trim()) throw new Error(`${id} missing ${key} form`);
-      }
       const w = createWorld("standard", 21, id, "blue");
-      if (addressFor(w) !== forms.neutral) throw new Error(`${id} default is not the neutral form`);
-      w.addressStyle = "feminine";
-      if (addressFor(w) !== forms.feminine) throw new Error(`${id} does not honour the chosen style`);
+      if (!officeFor(w).trim()) throw new Error(`${id} missing office form`);
+      const byDefault = addressFor(w);
+      const forms = new Map<string, string>();
+      for (const { id: style } of ADDRESS_STYLES) {
+        w.addressStyle = style;
+        const form = addressFor(w);
+        if (!form.trim()) throw new Error(`${id} missing ${style} form`);
+        forms.set(style, form);
+      }
+      if (byDefault !== forms.get("neutral")) throw new Error(`${id} default is not the neutral form`);
+      if (new Set(forms.values()).size > 1) styled += 1;
     }
+    if (!styled) throw new Error("no seat honours the chosen style");
     return `${PLAYABLE_IDS.length} seats addressed correctly`;
   });
 
