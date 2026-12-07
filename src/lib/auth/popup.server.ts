@@ -13,12 +13,11 @@
  *
  * Wired automatically by the Vite `authPopupPlugin` in `vite.config.ts` during
  * `npm run dev` (live preview). Do NOT create `src/routes/auth/popup.tsx` — a
- * React route here paints the full app shell in the popup. The opener lives in
- * `client.ts` (`signIn` → `openSignInPopup`).
+ * React route here paints the full app shell in the popup.
  */
 import { auth, SESSION_TOKEN_COOKIE } from "./server";
 
-/** Message shape the popup posts to the opener (must match `client.ts`). */
+/** Message shape the popup posts to the opener. */
 type PopupMessage = {
   source: "grok-auth-popup";
   token: string | null;
