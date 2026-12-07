@@ -285,14 +285,6 @@ export function createWorld(
   return world;
 }
 
-export function playerActor(world: World): Actor {
-  return world.actors[world.playerId];
-}
-
-export function usActor(world: World): Actor {
-  return world.actors.US;
-}
-
 export function meters(world: World): Meters {
   const me = world.actors[world.playerId] ?? world.actors.US;
   const stability = round(
