@@ -1,7 +1,5 @@
 import type { PlayerAction, World } from "./types";
 
-const KEY = "threshold.replay.v1";
-
 export interface ReplayRecord {
   seed: number;
   playerId: string;
@@ -50,14 +48,4 @@ export function decodeReplay(code: string): ReplayRecord | null {
   } catch {
     return null;
   }
-}
-
-export function saveReplaySnapshot(world: World) {
-  if (typeof window === "undefined") return;
-  localStorage.setItem(KEY, encodeReplay(world));
-}
-
-export function loadLastReplayCode(): string | null {
-  if (typeof window === "undefined") return null;
-  return localStorage.getItem(KEY);
 }
