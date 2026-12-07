@@ -16,11 +16,6 @@ export function isNuclearAction(world: World | PlayerAction, action?: PlayerActi
   return Boolean(me.nuclear || me.hasDevice);
 }
 
-export function rungFor(action: PlayerAction): NuclearRung {
-  if (action.intensity >= 3) return "counterforce";
-  return "tactical";
-}
-
 function forceSurvivability(world: World, id: ActorId): number {
   const a = world.actors[id];
   const alert = a.alert;
