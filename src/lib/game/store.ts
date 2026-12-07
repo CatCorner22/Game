@@ -14,7 +14,7 @@ import type {
 import { defaultBook, type BookId } from "./blackbook";
 import { createWorld } from "./world";
 import { defaultAction } from "./actions";
-import { forecast, resolveTurn } from "./sim";
+import { resolveTurn } from "./sim";
 import { clearSave, loadWorld, saveWorld, migrateWorld } from "./save";
 import { resetTrackClocks } from "@/components/game/useTrackClock";
 import { resetCallMemory } from "@/components/game/callMemory";
@@ -426,12 +426,6 @@ export const useGame = create<GameState>((set, get) => ({
   },
   clearError: () => set({ lastError: null }),
 }));
-
-export function currentForecast() {
-  const { world, action } = useGame.getState();
-  if (!world) return null;
-  return forecast(world, action());
-}
 
 export function resetToTitle() {
   resetTrackClocks();
