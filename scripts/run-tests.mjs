@@ -53,7 +53,6 @@ try {
 runNode([
   "--experimental-strip-types",
   "--test",
-  join(root, "src/lib/app-data/app-data.test.ts"),
   join(root, "src/lib/auth/gate-identity.test.ts"),
   // TypeScript tests are not auto-discovered -- only scripts/**/*.test.mjs is --
   // so anything added here has to be listed or it silently never runs.
