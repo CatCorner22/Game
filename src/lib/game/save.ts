@@ -123,8 +123,6 @@ export function migrateWorld(world: World): World {
   if (!world.arcsSeen) world.arcsSeen = [];
   if (world.dailyKey === undefined) world.dailyKey = undefined;
   if (world.lastAction === undefined) world.lastAction = null;
-  if (world.lastDecisionKey === undefined) world.lastDecisionKey = null;
-  if (!world.recentDecisionKeys) world.recentDecisionKeys = [];
   if (world.threadActor === undefined) world.threadActor = null;
   if (world.threadTag === undefined) world.threadTag = null;
   if (!world.aiLast) world.aiLast = {};

@@ -536,8 +536,6 @@ export interface World {
   event: GameEvent;
   usedEventIds: string[];
   lastAction?: PlayerAction | null;
-  lastDecisionKey?: string | null;
-  recentDecisionKeys?: string[];
   threadActor?: ActorId | null;
   threadTag?: string | null;
   aiLast?: Partial<Record<ActorId, PlayerAction>>;
