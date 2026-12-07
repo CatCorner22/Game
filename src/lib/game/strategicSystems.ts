@@ -489,8 +489,3 @@ export function advanceStrategicSystems(world: World, action: PlayerAction): Wor
   updateDeadhand(world, action);
   return world;
 }
-
-export function strategicSystemLabel(world: World): string {
-  ensureStrategicSystems(world);
-  return `${world.strategicAI!.label} · ${world.deadhand!.status}`;
-}
