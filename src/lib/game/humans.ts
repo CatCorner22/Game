@@ -26,14 +26,6 @@ export function temperOf(nerve: number): Temper {
   return "panic";
 }
 
-export function temperLabel(t: Temper): string {
-  if (t === "freeze") return "FREEZE";
-  if (t === "cave") return "CAVE";
-  if (t === "steady") return "STEADY";
-  if (t === "hawk") return "HAWK";
-  return "PANIC";
-}
-
 export function temperLine(t: Temper): string {
   if (t === "freeze")
     return "Cannot decide. C2 stalls. A real attack may land. A false alarm may die on the desk.";
@@ -85,15 +77,6 @@ export function nudgeNerve(world: World, id: ActorId, delta: number) {
   const a = world.actors[id];
   if (!a) return;
   a.nerve = clamp((a.nerve ?? a.riskTolerance ?? 50) + delta, 0, 100);
-}
-
-export function fireBias(world: World, id: ActorId): number {
-  const t = temperOf(world.actors[id]?.nerve ?? 50);
-  if (t === "freeze") return -0.28;
-  if (t === "cave") return -0.18;
-  if (t === "steady") return 0;
-  if (t === "hawk") return 0.16;
-  return 0.28;
 }
 
 function subjectIds(world: World, action: PlayerAction): ActorId[] {
