@@ -120,6 +120,3 @@ export function actionDef(kind: ActionKind): ActionDef {
 export function defaultAction(target: ActorId | null): PlayerAction {
   return { kind: "hold", intensity: 1, target };
 }
-
-export const ALLY_IDS: ActorId[] = ["UK", "FR"];
-export const ADVERSARY_IDS: ActorId[] = ["RU", "CN", "KP", "IR", "NS"];
