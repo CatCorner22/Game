@@ -84,7 +84,3 @@ export function officeFor(world: World): string {
     : "US";
   return FORMS[seat].office;
 }
-
-export function addressVariants(seat: PlayableId): AddressForms {
-  return FORMS[seat] ?? FORMS.US;
-}
