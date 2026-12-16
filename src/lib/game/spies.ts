@@ -121,10 +121,6 @@ export function seedSpies(world: World) {
   );
 }
 
-export function sitesOf(world: World, owner: ActorId): LaunchSite[] {
-  return world.sites.filter((s) => s.owner === owner);
-}
-
 export function liveOurSpies(world: World): LaunchSite[] {
   return world.sites.filter((s) => s.ourSpy && !s.ourSpy.burned);
 }
