@@ -1,4 +1,4 @@
-import type { ActorId, CloseCall, Hotline, PlayableId, SatTrack, SensorNet, TrackKind, World } from "./types";
+import type { ActorId, CloseCall, Hotline, SatTrack, SensorNet, TrackKind, World } from "./types";
 import { chance, clamp, nextInt, pick, round } from "./rng";
 import { log } from "./simLog";
 import { spyCorroboration } from "./spies";
@@ -385,8 +385,4 @@ export function winterLabel(n: number): string {
   if (n < 16) return "Soot / crop shock";
   if (n < 28) return "Famine risk";
   return "Nuclear winter";
-}
-
-export function playableName(id: PlayableId): string {
-  return id;
 }
