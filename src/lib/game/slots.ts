@@ -30,15 +30,6 @@ export function peekSlotWorld(slot: 0 | 1 | 2): World | null {
   }
 }
 
-export function clearSlot(slot: 0 | 1 | 2) {
-  if (typeof window === "undefined") return;
-  try {
-    localStorage.removeItem(slotKey(slot));
-  } catch {
-    /* ignore */
-  }
-}
-
 export function slotMeta(slot: 0 | 1 | 2): { turn: number; seat: string; date: string } | null {
   const w = peekSlotWorld(slot);
   if (!w || w.ended) return null;
@@ -47,8 +38,4 @@ export function slotMeta(slot: 0 | 1 | 2): { turn: number; seat: string; date: s
     seat: w.playerId,
     date: `${w.year}-${String((w.month ?? 0) + 1).padStart(2, "0")}`,
   };
-}
-
-export function hasAnySlot(): boolean {
-  return [0, 1, 2].some((s) => slotMeta(s as 0 | 1 | 2));
 }
