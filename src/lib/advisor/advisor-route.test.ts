@@ -5,7 +5,7 @@ import handler from "../../../server/routes/api/advisor.ts";
 /**
  * The route's default export is `{ async fetch(req) }`, so it can be driven
  * directly with no server and no network. Every test here stubs
- * `globalThis.fetch` — the harness in `src/lib/app-data/app-data.test.ts` — and
+ * `globalThis.fetch` and
  * points the base URL at `.invalid.example`, because CI has no API key and a
  * test that really called a provider would either fail or hang.
  */
