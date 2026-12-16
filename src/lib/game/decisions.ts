@@ -25,7 +25,7 @@
  * runs out `timeoutOptionId` fires *by itself*. Stalling is a real choice with a
  * real cost, and the system acting without you is the point rather than a bug.
  */
-import type { ActorId, GameEvent, PlayerAction, World } from "./types";
+import type { ActorId, PlayerAction, World } from "./types";
 import { log } from "./simLog";
 import { clamp } from "./rng";
 
@@ -400,12 +400,4 @@ export function applyDecision(world: World, action: PlayerAction): DecisionOptio
   world.decisionsSeen = [...(world.decisionsSeen ?? []), st.id].slice(-24);
   world.decision = null;
   return chosen;
-}
-
-/** Attach a decision to an event, for scenario and deck authors. */
-export function withDecision(
-  event: GameEvent,
-  decision: Decision,
-): GameEvent & { decision: Decision } {
-  return { ...event, decision };
 }
