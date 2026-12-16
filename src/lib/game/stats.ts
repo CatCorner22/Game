@@ -1,6 +1,5 @@
 import type { EndingKind, World } from "./types";
 import type { ScenarioId } from "./scenarios";
-import { saveReplaySnapshot } from "./replay";
 
 const KEY = "threshold.stats.v1";
 
@@ -140,7 +139,6 @@ export function isWin(kind: EndingKind): boolean {
 
 export function recordGameEnd(world: World, scenarioId: ScenarioId | null) {
   if (!world.ending) return;
-  saveReplaySnapshot(world);
   const s = loadStats();
   s.games += 1;
   if (isWin(world.ending.kind)) s.wins += 1;
