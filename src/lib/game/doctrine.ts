@@ -11,10 +11,6 @@ export interface DoctrineChoice {
   detail: string;
 }
 
-export function doctrineDue(world: World): boolean {
-  return world.turn > 1 && world.turn % 6 === 0 && !world.doctrinePending;
-}
-
 function hasStrategicBus(world: World): boolean {
   return world.actors[world.playerId].systems.some(
     (s) => (s.kind === "icbm" || s.kind === "slbm" || s.kind === "mrbm" || s.kind === "irbm") && (s.warheads > 0 || s.launchers > 0),
