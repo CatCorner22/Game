@@ -2,15 +2,8 @@ import type { ActionKind, ActorId, GameEvent, PlayerAction, World } from "./type
 import { chance, pick } from "./rng";
 import { eventFlash } from "./flash";
 
-export function decisionKey(eventId: string, action: PlayerAction): string {
-  return `${eventId}|${action.kind}|${action.intensity}|${action.target ?? "-"}`;
-}
-
 export function rememberDecision(world: World, action: PlayerAction) {
-  const key = decisionKey(world.event.id, action);
   world.lastAction = { ...action };
-  world.lastDecisionKey = key;
-  world.recentDecisionKeys = [...(world.recentDecisionKeys ?? []), key].slice(-8);
   world.threadActor = action.target ?? world.event.actor;
   world.threadTag = world.event.tags[0] ?? eventFlash(world.event.actor);
 }
@@ -272,11 +265,6 @@ export function followUpEvent(world: World, action: PlayerAction): GameEvent | n
   }
 
   return null;
-}
-
-export function isRepeatDecision(world: World, eventId: string, action: PlayerAction): boolean {
-  const key = decisionKey(eventId, action);
-  return (world.recentDecisionKeys ?? []).includes(key);
 }
 
 export function recentEventIds(world: World): string[] {

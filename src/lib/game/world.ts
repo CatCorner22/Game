@@ -244,8 +244,6 @@ export function createWorld(
     event: opening,
     usedEventIds: [opening.id],
     lastAction: null,
-    lastDecisionKey: null,
-    recentDecisionKeys: [],
     threadActor: null,
     threadTag: null,
     aiLast: {},
